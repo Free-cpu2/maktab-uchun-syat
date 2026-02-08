@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SchoolHub - Professional School Website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="home-page">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="image.png" alt="SchoolHub Logo" style="width: 40px; height: 40px; border-radius: 50%;">
+                <span>SchoolHub</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link active">Bosh sahifa</a></li>
+                <li><a href="#about" class="nav-link">Biz haqimizda</a></li>
+                <li><a href="#teachers" class="nav-link">O'qituvchilar</a></li>
+                <li><a href="#news" class="nav-link">Yangiliklar</a></li>
+                <li><a href="#timetable" class="nav-link">Jadval</a></li>
+                <li><a href="#gallery" class="nav-link">Galeriya</a></li>
+                <li><a href="#contact" class="nav-link">Bog'lanish</a></li>
+                <li><a href="#faq" class="nav-link">FAQ</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Dark mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div id="authButtons">
+                    <button class="btn-primary" id="loginBtn">Kirish</button>
+                </div>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                Kelajakni
+                <span class="gradient-text">Boshlang'ich</span>
+                O'zingizda
+            </h1>
+            <p class="hero-subtitle">
+                Professionallar jamoasi bilan innovatsion ta'lim tizimi
+            </p>
+            <div class="hero-actions">
+                <button class="btn-primary">
+                    <i class="fas fa-rocket"></i>
+                    Boshlash
+                </button>
+                <button class="btn-secondary">
+                    <i class="fas fa-play-circle"></i>
+                    Ko'rish
+                </button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="floating-card card-1">
+                <i class="fas fa-users"></i>
+                <div>
+                    <h4>2500+ O'quvchi</h4>
+                    <p>Faol o'quvchilar</p>
+                </div>
+            </div>
+            <div class="floating-card card-2">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <div>
+                    <h4>120+ O'qituvchi</h4>
+                    <p>Professional kadrlar</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number" data-target="2500">0</div>
+                    <div class="stat-label">O'quvchilar</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="120">0</div>
+                    <div class="stat-label">O'qituvchilar</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="15">0</div>
+                    <div class="stat-label">Sinf darajasi</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="95">0</div>
+                    <div class="stat-label">Muvaffaqiyat %</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Biz haqimizda</h2>
+                <p class="section-subtitle">Sifatli ta'lim va innovatsion yondashuv</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Ta'lim rivojlanishining zamonaviy usuli</h3>
+                    <p>
+                        SchoolHub maktabida talabalarimizga modern ta'lim tizimi orqali
+                        dunyo standartlariga mos bilimlarni beramiz. Bizning missiyamiz -
+                        kelajak yetakchilarini shakllantirish va ularni muvaffaqiyatga olib
+                        chiqishga tayyorlash.
+                    </p>
+                    <div class="about-features">
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Modern texnologiyalar</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Professional o'qituvchi jamoasi</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Zamonaviy uquv zallar</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Qo'shimcha ta'lim dasturlari</span>
+                        </div>
+                    </div>
+                    <button class="btn-primary">Batafsil</button>
+                </div>
+                <div class="about-image">
+                    <div class="image-card">
+                        <img src="https://picsum.photos/id/237/400/300" alt="Students learning">
+                        <div class="image-overlay">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>Interactive Learning</span>
+                        </div>
+                    </div>
+                    <div class="image-card card-2">
+                        <img src="https://picsum.photos/id/238/400/300" alt="Teachers">
+                        <div class="image-overlay">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                            <span>Expert Teachers</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teachers Section -->
+    <section class="teachers" id="teachers">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">O'qituvchilar</h2>
+                <p class="section-subtitle">Professional va tajribali o'qituvchi jamoasi</p>
+            </div>
+            <div class="teachers-filter">
+                <input type="text" class="search-input" id="teachersSearch" placeholder="O'qituvchini qidirish...">
+                <select class="filter-select" id="teachersFilter">
+                    <option value="all">Barcha fanlar</option>
+                    <option value="math">Matematika</option>
+                    <option value="physics">Fizika</option>
+                    <option value="chemistry">Kimyo</option>
+                    <option value="biology">Biologiya</option>
+                    <option value="literature">Adabiyot</option>
+                    <option value="english">Ingliz tili</option>
+                </select>
+            </div>
+            <div class="teachers-grid" id="teachersGrid">
+                <!-- Teachers will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section class="news" id="news">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Yangiliklar va E'lonlar</h2>
+                <p class="section-subtitle">So'ngi yangiliklarni kuzatib boring</p>
+            </div>
+            <div class="news-search">
+                <input type="text" class="search-input" id="newsSearch" placeholder="Yangilikni qidirish...">
+            </div>
+            <div class="news-grid" id="newsGrid">
+                <!-- News will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Timetable Section -->
+    <section class="timetable" id="timetable">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Dars Jadvali</h2>
+                <p class="section-subtitle">O'quv kunlari va vaqt jadvali</p>
+            </div>
+            <div class="timetable-filter">
+                <select class="filter-select" id="classFilter">
+                    <option value="5">5-sinf</option>
+                    <option value="6">6-sinf</option>
+                    <option value="7">7-sinf</option>
+                    <option value="8">8-sinf</option>
+                    <option value="9">9-sinf</option>
+                    <option value="10">10-sinf</option>
+                    <option value="11">11-sinf</option>
+                </select>
+            </div>
+            <div class="timetable-container" id="timetableContainer">
+                <!-- Timetable will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Galeriya</h2>
+                <p class="section-subtitle">Maktab faoliyatining bir qismi</p>
+            </div>
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Gallery items will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Ko'p So'raladigan Savollar</h2>
+                <p class="section-subtitle">Tezroq javob toping</p>
+            </div>
+            <div class="faq-accordion" id="faqAccordion">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>O'qish uchun qanday hujjatlar kerak?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>O'qish uchun tug'ilgan kun haqida guvohnoma, kelgan maktabdan o'tgan guvohnoma va fotosuratlar kerak bo'ladi.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Qachon ro'yxatga olish boshlanadi?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Ro'yxatga olish har yili yanvar oyi boshlanib, may oyida tugaydi.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>O'quvchilarga transport xizmatlari taqdim etiladimi?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Ha, maktabda transport xizmatlari taqdim etiladi. Yo'lovchilar uchun maxsus avtomobillar mavjud.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Qo'shimcha darslar bo'ladimi?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Ha, Bizda ingliz tili, informatika, matematika va boshqa fanlar bo'yicha qo'shimcha darslar olib boriladi.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Bog'lanish</h2>
+                <p class="section-subtitle">Biz bilan bog'lanish orqali barcha savollarga javob olishingiz mumkin</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Manzil</h4>
+                            <p>Toshkent sh., Chilonzor tumani,<br>O'zbekiston</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Telefon</h4>
+                            <p>+998 71 200 12 34<br>+998 71 200 12 35</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Email</h4>
+                            <p>info@schoolhub.uz<br>admin@schoolhub.uz</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Ish vaqti</h4>
+                            <p>Dushanba - Juma: 8:00 - 18:00<br>Shanba - Yakshanba: Dam olish kuni</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" id="name" placeholder="Ismingiz" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" placeholder="Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="phone" placeholder="Telefon" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" rows="5" placeholder="Xabaringiz" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-paper-plane"></i>
+                            Xabar yuborish
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>SchoolHub</span>
+                    </div>
+                    <p>Modern ta'lim tizimi bilan kelajagingizni shakllantiring</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Maqolalar</h4>
+                    <ul>
+                        <li><a href="#">Bosh sahifa</a></li>
+                        <li><a href="#about">Biz haqimizda</a></li>
+                        <li><a href="#teachers">O'qituvchilar</a></li>
+                        <li><a href="#news">Yangiliklar</a></li>
+                        <li><a href="#timetable">Dars jadvali</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Manzillar</h4>
+                    <ul>
+                        <li><a href="#gallery">Galeriya</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#contact">Bog'lanish</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Yordam</h4>
+                    <ul>
+                        <li><a href="#">Qo'llanma</a></li>
+                        <li><a href="#">O'quvchi qo'llanmasi</a></li>
+                        <li><a href="#">Ota-onalar uchun</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 SchoolHub. Barcha huquqlar himoyalangan.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-body" id="modalBody">
+                <!-- Modal content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <div class="toast-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="toast-text">
+                <h4>Muvaffaqiyat!</h4>
+                <p>Amaliyot muvaffaqiyatli bajarildi</p>
+            </div>
+            <button class="toast-close" id="toastClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/seed.js"></script>
+    <script src="assets/js/ui.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>

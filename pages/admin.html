@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - SchoolHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar-new">
+            <div class="sidebar-header">
+                <img src="../image.png" alt="SchoolHub Logo">
+                <div class="sidebar-brand-text">
+                    <span>SchoolHub</span>
+                    <small>Admin Panel</small>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-link active" data-section="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-link" data-section="news">
+                    <i class="fas fa-newspaper"></i>
+                    <span>Yangiliklar</span>
+                </a>
+                <a href="#" class="nav-link" data-section="teachers">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <span>O'qituvchilar</span>
+                </a>
+                <a href="#" class="nav-link" data-section="timetable">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Dars jadvali</span>
+                </a>
+                <a href="#" class="nav-link" data-section="gallery">
+                    <i class="fas fa-images"></i>
+                    <span>Galereya</span>
+                </a>
+                <a href="#" class="nav-link" data-section="users">
+                    <i class="fas fa-users"></i>
+                    <span>Foydalanuvchilar</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="sidebar-footnote">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Admin himoya rejimi</span>
+                </div>
+                <a href="../index.html" class="nav-link">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Saytga qaytish</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Top Header -->
+            <header class="admin-top-header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h2 id="pageTitle">Boshqaruv paneli</h2>
+                </div>
+                <div class="header-right">
+                    <button class="theme-btn" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="user-info">
+                        <span id="adminName">Admin</span>
+                        <div class="user-avatar-small">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <button class="logout-btn" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="admin-content-area">
+                <!-- Dashboard Section -->
+                <section class="content-section" id="section-dashboard">
+                    <div class="dashboard-hero">
+                        <div class="dashboard-hero-text">
+                            <p class="dashboard-kicker">Boshqaruv markazi</p>
+                            <h3>Maktab ma'lumotlarini bir joydan boshqaring</h3>
+                            <p>Yangiliklar, ustozlar, dars jadvali va foydalanuvchilar bo'limlarini tezkor nazorat qiling.</p>
+                        </div>
+                        <div class="dashboard-hero-badge">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Real vaqt statistikasi</span>
+                        </div>
+                    </div>
+                    <div class="stats-container">
+                        <div class="stat-box">
+                            <div class="stat-icon blue">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-number" id="totalStudents">0</span>
+                                <span class="stat-text">O'quvchilar</span>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-icon green">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-number" id="totalTeachers">0</span>
+                                <span class="stat-text">O'qituvchilar</span>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-icon orange">
+                                <i class="fas fa-newspaper"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-number" id="totalNews">0</span>
+                                <span class="stat-text">Yangiliklar</span>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-icon purple">
+                                <i class="fas fa-images"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-number" id="totalGallery">0</span>
+                                <span class="stat-text">Galereya</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- News Section -->
+                <section class="content-section hidden" id="section-news">
+                    <div class="section-toolbar">
+                        <h3>Yangiliklar boshqaruvi</h3>
+                        <button class="btn-primary" id="addNewsBtn">
+                            <i class="fas fa-plus"></i>
+                            Yangilik qo'shish
+                        </button>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Sarlavha</th>
+                                    <th>Sana</th>
+                                    <th>Kategoriya</th>
+                                    <th>Amallar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="newsTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Teachers Section -->
+                <section class="content-section hidden" id="section-teachers">
+                    <div class="section-toolbar">
+                        <h3>O'qituvchilar boshqaruvi</h3>
+                        <button class="btn-primary" id="addTeacherBtn">
+                            <i class="fas fa-plus"></i>
+                            O'qituvchi qo'shish
+                        </button>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Ism</th>
+                                    <th>Fan</th>
+                                    <th>Tajriba</th>
+                                    <th>Amallar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="teachersTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Timetable Section -->
+                <section class="content-section hidden" id="section-timetable">
+                    <div class="section-toolbar">
+                        <h3>Dars jadvali boshqaruvi</h3>
+                        <button class="btn-primary" id="addTimetableBtn">
+                            <i class="fas fa-plus"></i>
+                            Dars qo'shish
+                        </button>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Sinf</th>
+                                    <th>Hafta kuni</th>
+                                    <th>Vaqt</th>
+                                    <th>Fan</th>
+                                    <th>O'qituvchi</th>
+                                    <th>Amallar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="timetableTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Gallery Section -->
+                <section class="content-section hidden" id="section-gallery">
+                    <div class="section-toolbar">
+                        <h3>Galereya boshqaruvi</h3>
+                        <button class="btn-primary" id="addGalleryBtn">
+                            <i class="fas fa-plus"></i>
+                            Rasm qo'shish
+                        </button>
+                    </div>
+                    <div class="gallery-grid" id="adminGalleryGrid"></div>
+                </section>
+
+                <!-- Users Section -->
+                <section class="content-section hidden" id="section-users">
+                    <div class="section-toolbar">
+                        <h3>Foydalanuvchilar boshqaruvi</h3>
+                        <button class="btn-primary" id="addUserBtn">
+                            <i class="fas fa-plus"></i>
+                            Foydalanuvchi qo'shish
+                        </button>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Ism</th>
+                                    <th>Email</th>
+                                    <th>Rol</th>
+                                    <th>Amallar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <div class="toast-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="toast-text">
+                <h4>Muvaffaqiyat!</h4>
+                <p>Amal muvaffaqiyatli bajarildi</p>
+            </div>
+            <button class="toast-close" id="toastClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="../assets/js/storage.js"></script>
+    <script src="../assets/js/seed.js"></script>
+    <script src="../assets/js/ui.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize seed data first
+            SeedData.init();
+            UI.initThemeToggle();
+            UI.initModal();
+            UI.initToast();
+            
+            const currentUser = Auth.getCurrentUser();
+            if (!currentUser || currentUser.role !== 'admin') {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Update admin name
+            document.getElementById('adminName').textContent = currentUser.name || 'Admin';
+
+            // Initialize admin panel
+            Admin.init();
+
+            // Navigation functionality
+            const navLinks = document.querySelectorAll('.nav-link[data-section]');
+            const sections = document.querySelectorAll('.content-section');
+            const pageTitle = document.getElementById('pageTitle');
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const sectionName = this.dataset.section;
+                    
+                    // Update active nav
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show corresponding section
+                    sections.forEach(s => s.classList.add('hidden'));
+                    document.getElementById('section-' + sectionName).classList.remove('hidden');
+                    
+                    // Update page title
+                    const titles = {
+                        'dashboard': 'Boshqaruv paneli',
+                        'news': 'Yangiliklar',
+                        'teachers': "O'qituvchilar",
+                        'timetable': 'Dars jadvali',
+                        'gallery': 'Galereya',
+                        'users': 'Foydalanuvchilar'
+                    };
+                    pageTitle.textContent = titles[sectionName] || 'Boshqaruv paneli';
+
+                    if (window.innerWidth <= 900) {
+                        document.querySelector('.admin-sidebar-new').classList.remove('open');
+                    }
+                });
+            });
+
+            // Logout button
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                Auth.logout();
+                window.location.href = 'login.html';
+            });
+
+            // Mobile menu toggle
+            document.getElementById('menuToggle').addEventListener('click', function() {
+                document.querySelector('.admin-sidebar-new').classList.toggle('open');
+            });
+        });
+    </script>
+</body>
+</html>

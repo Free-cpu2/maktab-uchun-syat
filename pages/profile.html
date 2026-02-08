@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - SchoolHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="../image.png" alt="SchoolHub Logo" style="width: 40px; height: 40px; border-radius: 50%;">
+                <span>SchoolHub</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link">Bosh sahifa</a></li>
+                <li><a href="../index.html#about" class="nav-link">Biz haqimizda</a></li>
+                <li><a href="../index.html#teachers" class="nav-link">O'qituvchilar</a></li>
+                <li><a href="../index.html#news" class="nav-link">Yangiliklar</a></li>
+                <li><a href="../index.html#timetable" class="nav-link">Jadval</a></li>
+                <li><a href="../index.html#gallery" class="nav-link">Galeriya</a></li>
+                <li><a href="../index.html#contact" class="nav-link">Bog'lanish</a></li>
+                <li><a href="../index.html#faq" class="nav-link">FAQ</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Dark mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="user-menu">
+                    <button class="user-avatar" id="userAvatar">
+                        <i class="fas fa-user"></i>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="profile.html">
+                            <i class="fas fa-user-circle"></i>
+                            Profil
+                        </a>
+                        <button id="logoutBtn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Chiqish
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Profile Section -->
+    <section class="profile">
+        <div class="container">
+            <div class="profile-content">
+                <div class="profile-sidebar">
+                    <div class="profile-card">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="profile-info">
+                            <h3 id="profileName">User Name</h3>
+                            <p id="profileEmail">email@example.com</p>
+                            <span class="profile-role" id="profileRole">O'quvchi</span>
+                        </div>
+                    </div>
+                    <div class="profile-nav">
+                        <a href="#" class="nav-item active">
+                            <i class="fas fa-user"></i>
+                            Profil
+                        </a>
+                        <a href="#" class="nav-item">
+                            <i class="fas fa-book"></i>
+                            O'quv materiallari
+                        </a>
+                        <a href="#" class="nav-item">
+                            <i class="fas fa-chart-line"></i>
+                            Natijalar
+                        </a>
+                        <a href="#" class="nav-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            Dars jadvali
+                        </a>
+                        <a href="#" class="nav-item">
+                            <i class="fas fa-clipboard-list"></i>
+                            Vazifalar
+                        </a>
+                    </div>
+                </div>
+                <div class="profile-main">
+                    <div class="profile-header">
+                        <h2>Profil ma'lumotlari</h2>
+                        <button class="btn-secondary" id="editProfileBtn">
+                            <i class="fas fa-edit"></i>
+                            Tahrirlash
+                        </button>
+                    </div>
+                    <div class="profile-details">
+                        <div class="detail-group">
+                            <label>Ism va Familiya</label>
+                            <div class="detail-value" id="detailName">User Name</div>
+                        </div>
+                        <div class="detail-group">
+                            <label>Email</label>
+                            <div class="detail-value" id="detailEmail">email@example.com</div>
+                        </div>
+                        <div class="detail-group">
+                            <label>Telefon raqami</label>
+                            <div class="detail-value" id="detailPhone">+998 90 123 45 67</div>
+                        </div>
+                        <div class="detail-group">
+                            <label>Doimiy manzil</label>
+                            <div class="detail-value" id="detailAddress">Toshkent sh., Chilonzor tumani</div>
+                        </div>
+                        <div class="detail-group">
+                            <label>Tug'ilgan sana</label>
+                            <div class="detail-value" id="detailBirthdate">01.01.2000</div>
+                        </div>
+                        <div class="detail-group">
+                            <label>Sinf</label>
+                            <div class="detail-value" id="detailClass">9-sinf</div>
+                        </div>
+                    </div>
+                    <div class="profile-timetable">
+                        <h3>Dars jadvali</h3>
+                        <p class="profile-timetable-note">Maktab darslari 08:30 da boshlanadi</p>
+                        <div id="profileTimetableContent"></div>
+                    </div>
+                    <div class="profile-activity">
+                        <h3>So'nggi faoliyat</h3>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-book"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>Matematika darsiga qatnashildi</h4>
+                                    <p>2024-01-15 09:00</p>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>Uy-topshirish topshiriqini topshirdi</h4>
+                                    <p>2026-01-14 16:30</p>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-file-alt"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>Ingliz tili testi topshirdi</h4>
+                                    <p>2026-01-13 14:00</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>SchoolHub</span>
+                    </div>
+                    <p>Modern ta'lim tizimi bilan kelajagingizni shakllantiring</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Maqolalar</h4>
+                    <ul>
+                        <li><a href="../index.html">Bosh sahifa</a></li>
+                        <li><a href="../index.html#about">Biz haqimizda</a></li>
+                        <li><a href="../index.html#teachers">O'qituvchilar</a></li>
+                        <li><a href="../index.html#news">Yangiliklar</a></li>
+                        <li><a href="../index.html#timetable">Dars jadvali</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Manzillar</h4>
+                    <ul>
+                        <li><a href="../index.html#gallery">Galeriya</a></li>
+                        <li><a href="../index.html#faq">FAQ</a></li>
+                        <li><a href="../index.html#contact">Bog'lanish</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Yordam</h4>
+                    <ul>
+                        <li><a href="#">Qo'llanma</a></li>
+                        <li><a href="#">O'quvchi qo'llanmasi</a></li>
+                        <li><a href="#">Ota-onalar uchun</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 SchoolHub. Barcha huquqlar himoyalangan.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <div class="toast-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="toast-text">
+                <h4>Muvaffaqiyat!</h4>
+                <p>Amaliyot muvaffaqiyatli bajarildi</p>
+            </div>
+            <button class="toast-close" id="toastClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="../assets/js/storage.js"></script>
+    <script src="../assets/js/seed.js"></script>
+    <script src="../assets/js/ui.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script>
+        // Initialize seed data first
+        SeedData.init();
+
+        function normalizeProfileClassNumber(classNumber) {
+            const parsedClass = parseInt(classNumber, 10);
+            if (Number.isNaN(parsedClass)) {
+                return null;
+            }
+
+            if (parsedClass < 5 || parsedClass > 11) {
+                return 5;
+            }
+
+            return parsedClass;
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUser = Auth.getCurrentUser();
+            
+            if (!currentUser) {
+                window.location.href = 'login.html';
+            }
+            
+            // Update profile information
+            document.getElementById('profileName').textContent = currentUser.name;
+            document.getElementById('profileEmail').textContent = currentUser.email;
+            document.getElementById('profileRole').textContent = currentUser.role === 'admin'
+                ? 'Admin'
+                : (currentUser.userType === 'teacher' ? 'O\'qituvchi' : 'O\'quvchi');
+            document.getElementById('detailName').textContent = currentUser.name;
+            document.getElementById('detailEmail').textContent = currentUser.email;
+            document.getElementById('detailPhone').textContent = currentUser.phone || '+998 90 123 45 67';
+            document.getElementById('detailAddress').textContent = currentUser.address || 'Toshkent sh., Chilonzor tumani';
+            document.getElementById('detailBirthdate').textContent = currentUser.birthdate || '01.01.2000';
+            const normalizedUserClass = normalizeProfileClassNumber(currentUser.classNumber);
+            document.getElementById('detailClass').textContent = normalizedUserClass ? `${normalizedUserClass}-sinf` : 'Sinfsiz';
+            renderProfileTimetable(normalizedUserClass);
+            
+            // Logout button
+            const logoutBtn = document.getElementById('logoutBtn');
+            logoutBtn.addEventListener('click', function() {
+                Auth.logout();
+                window.location.href = 'login.html';
+            });
+            
+            // Edit profile button
+            const editProfileBtn = document.getElementById('editProfileBtn');
+            editProfileBtn.addEventListener('click', function() {
+                showEditProfileModal();
+            });
+        });
+
+        // Render timetable for profile user
+        function renderProfileTimetable(classNumber) {
+            const container = document.getElementById('profileTimetableContent');
+            if (!container) return;
+
+            const normalizedClass = normalizeProfileClassNumber(classNumber);
+            if (!normalizedClass) {
+                container.innerHTML = `
+                    <div class="profile-timetable-empty">
+                        Siz uchun sinf biriktirilmagan.
+                    </div>
+                `;
+                return;
+            }
+
+            const timetable = Storage.get('timetable', []);
+            const classTimetable = timetable
+                .filter(item => parseInt(item.class, 10) === normalizedClass)
+                .sort((a, b) => a.time.localeCompare(b.time));
+
+            if (!classTimetable.length) {
+                container.innerHTML = `
+                    <div class="profile-timetable-empty">
+                        ${normalizedClass}-sinf uchun dars jadvali topilmadi.
+                    </div>
+                `;
+                return;
+            }
+
+            const days = ['Dushanba', 'Seshanba', 'Chorshanba', 'Payshanba', 'Juma'];
+            let html = '<div class="profile-day-grid">';
+
+            days.forEach(day => {
+                const dayLessons = classTimetable
+                    .filter(item => item.day === day)
+                    .sort((a, b) => a.time.localeCompare(b.time));
+
+                if (!dayLessons.length) return;
+
+                html += `
+                    <div class="profile-day-card">
+                        <h4>${day}</h4>
+                        <div class="profile-day-list">
+                            ${dayLessons.map(lesson => `
+                                <div class="profile-day-item">
+                                    <div class="profile-day-time">${lesson.time}</div>
+                                    <div class="profile-day-meta">
+                                        <div class="profile-day-subject">${lesson.subject}</div>
+                                        <div class="profile-day-teacher">${lesson.teacher}</div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += '</div>';
+            container.innerHTML = html;
+        }
+        
+        // Show edit profile modal
+        function showEditProfileModal() {
+            const currentUser = Auth.getCurrentUser();
+            const selectedClass = normalizeProfileClassNumber(currentUser.classNumber) || 5;
+            
+            const modalContent = `
+                <h3>Profilni tahrirlash</h3>
+                <form id="editProfileForm">
+                    <div class="form-group">
+                        <label for="editName">Ism va Familiya</label>
+                        <input type="text" id="editName" value="${currentUser.name}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editEmail">Email</label>
+                        <input type="email" id="editEmail" value="${currentUser.email}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editPhone">Telefon raqami</label>
+                        <input type="tel" id="editPhone" value="${currentUser.phone || ''}">
+                    </div>
+                    <div class="form-group">
+                        <label for="editBirthdate">Tug'ilgan sana</label>
+                        <input type="date" id="editBirthdate" value="${currentUser.birthdate || ''}">
+                    </div>
+                    <div class="form-group">
+                        <label for="editAddress">Doimiy manzil</label>
+                        <input type="text" id="editAddress" value="${currentUser.address || ''}">
+                    </div>
+                    ${currentUser.userType === 'student' ? `
+                        <div class="form-group">
+                            <label for="editClass">Sinf</label>
+                            <select id="editClass">
+                                <option value="5" ${selectedClass === 5 ? 'selected' : ''}>5-sinf</option>
+                                <option value="6" ${selectedClass === 6 ? 'selected' : ''}>6-sinf</option>
+                                <option value="7" ${selectedClass === 7 ? 'selected' : ''}>7-sinf</option>
+                                <option value="8" ${selectedClass === 8 ? 'selected' : ''}>8-sinf</option>
+                                <option value="9" ${selectedClass === 9 ? 'selected' : ''}>9-sinf</option>
+                                <option value="10" ${selectedClass === 10 ? 'selected' : ''}>10-sinf</option>
+                                <option value="11" ${selectedClass === 11 ? 'selected' : ''}>11-sinf</option>
+                            </select>
+                        </div>
+                    ` : ''}
+                    <div class="form-group">
+                        <label for="editPassword">Yangi parol (agar o'zgartirmoqchi bo'lsangiz)</label>
+                        <input type="password" id="editPassword" placeholder="Yangi parol">
+                    </div>
+                    <div class="form-group">
+                        <label for="editConfirmPassword">Parolni tasdiqlang</label>
+                        <input type="password" id="editConfirmPassword" placeholder="Parolni tasdiqlang">
+                    </div>
+                    <button type="submit" class="btn-primary btn-block">
+                        <i class="fas fa-save"></i>
+                        Saqlash
+                    </button>
+                </form>
+            `;
+            
+            UI.openModal(modalContent);
+            
+            const editProfileForm = document.getElementById('editProfileForm');
+            editProfileForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                saveProfileChanges();
+            });
+        }
+        
+        // Save profile changes
+        function saveProfileChanges() {
+            const currentUser = Auth.getCurrentUser();
+            
+            const name = document.getElementById('editName').value;
+            const email = document.getElementById('editEmail').value;
+            const phone = document.getElementById('editPhone').value;
+            const birthdate = document.getElementById('editBirthdate').value;
+            const address = document.getElementById('editAddress').value;
+            const classNumber = document.getElementById('editClass')?.value;
+            const newPassword = document.getElementById('editPassword').value;
+            const confirmPassword = document.getElementById('editConfirmPassword').value;
+            
+            // Validate passwords if provided
+            if (newPassword && newPassword !== confirmPassword) {
+                UI.showToast('Parollar mos kelmadi!', 'error');
+                return;
+            }
+            
+            if (newPassword && newPassword.length < 8) {
+                UI.showToast('Parol uzunligi kamida 8 ta belgidan iborat bo\'lishi kerak!', 'error');
+                return;
+            }
+            
+            // Update user data
+            const updates = {
+                name,
+                email,
+                phone,
+                birthdate,
+                address
+            };
+            
+            if (typeof classNumber !== 'undefined') {
+                const parsedClassNumber = parseInt(classNumber, 10);
+                if (Number.isNaN(parsedClassNumber) || parsedClassNumber < 5 || parsedClassNumber > 11) {
+                    UI.showToast('Sinf 5 dan 11 gacha bo\'lishi kerak!', 'error');
+                    return;
+                }
+
+                updates.classNumber = parsedClassNumber;
+            }
+            
+            if (newPassword) {
+                updates.password = newPassword;
+            }
+            
+            const updated = Auth.updateProfile(currentUser.id, updates);
+            if (!updated) {
+                UI.showToast('Bu email allaqachon boshqa foydalanuvchi tomonidan ishlatilgan!', 'error');
+                return;
+            }
+            
+            UI.closeModal();
+            UI.showToast('Profil muvaffaqiyatli tahrirlandi!', 'success');
+            
+            // Refresh page to show updated data
+            setTimeout(() => {
+                window.location.reload();
+            }, 1500);
+        }
+    </script>
+</body>
+</html>

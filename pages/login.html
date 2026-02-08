@@ -1,0 +1,166 @@
+﻿<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - SchoolHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-form-wrapper">
+            <div class="auth-header">
+                <div class="auth-brand">
+                    <img src="../image.png" alt="SchoolHub Logo" style="width: 40px; height: 40px; border-radius: 50%;">
+                    <span>SchoolHub</span>
+                </div>
+                <h2>Tizimga kirish</h2>
+                <p>O'z hisobingizga kirish uchun ma'lumotlaringizni kiriting</p>
+            </div>
+            <form class="auth-form" id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" placeholder="email@example.com" autocomplete="email" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="password">Parol</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="********" autocomplete="current-password" required>
+                    </div>
+                </div>
+                <div class="auth-options">
+                    <div class="remember-me">
+                        <input type="checkbox" id="remember">
+                        <label for="remember">Eslab qolish</label>
+                    </div>
+                    <a href="#" class="forgot-password">Parolni unutdingiz?</a>
+                </div>
+                <button type="submit" class="btn-primary btn-block">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Kirish
+                </button>
+                <button type="button" class="btn-secondary btn-block" style="margin-top: 1rem;" onclick="demoLogin()">
+                    <i class="fas fa-user"></i>
+                    Demo kirish (Admin)
+                </button>
+            </form>
+            <div class="auth-footer">
+                <p>
+                    Hisobingiz yo'qmi?
+                    <a href="register.html">Ro'yxatdan o'tish</a>
+                </p>
+            </div>
+        </div>
+        <div class="auth-illustration">
+            <div class="auth-illustration-content">
+                <div class="floating-card card-1">
+                    <i class="fas fa-book"></i>
+                    <div>
+                        <h4>O'quv materiallari</h4>
+                        <p>Online darslar</p>
+                    </div>
+                </div>
+                <div class="floating-card card-2">
+                    <i class="fas fa-chart-line"></i>
+                    <div>
+                        <h4>Natijalar</h4>
+                        <p>Real vaqt</p>
+                    </div>
+                </div>
+                <div class="floating-card card-3">
+                    <i class="fas fa-users"></i>
+                    <div>
+                        <h4>O'quvchi lar</h4>
+                        <p>2500+</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <div class="toast-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="toast-text">
+                <h4>Muvaffaqiyat!</h4>
+                <p>Amaliyot muvaffaqiyatli bajarildi</p>
+            </div>
+            <button class="toast-close" id="toastClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="../assets/js/storage.js"></script>
+    <script src="../assets/js/seed.js"></script>
+    <script src="../assets/js/ui.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script>
+        // Initialize seed data first
+        SeedData.init();
+
+        document.addEventListener('DOMContentLoaded', function() {
+            UI.initToast();
+
+            const currentUser = Auth.getCurrentUser();
+            if (currentUser) {
+                window.location.href = currentUser.role === 'admin' ? 'admin.html' : 'profile.html';
+                return;
+            }
+
+            const rememberedEmail = Storage.get('rememberedEmail', '');
+            if (rememberedEmail) {
+                document.getElementById('email').value = rememberedEmail;
+                document.getElementById('remember').checked = true;
+            }
+
+            const loginForm = document.getElementById('loginForm');
+
+            function handleLogin(email, password) {
+                const user = Auth.login(email, password);
+
+                if (user) {
+                    const remember = document.getElementById('remember').checked;
+                    if (remember) {
+                        Storage.set('rememberedEmail', email.trim().toLowerCase());
+                    } else {
+                        Storage.remove('rememberedEmail');
+                    }
+
+                    UI.showToast('Muvaffaqiyatli kirish!', 'success');
+                    setTimeout(() => {
+                        window.location.href = user.role === 'admin' ? 'admin.html' : 'profile.html';
+                    }, 1500);
+                } else {
+                    UI.showToast('Email yoki parol noto\'g\'ri!', 'error');
+                }
+            }
+
+            window.demoLogin = function demoLogin() {
+                handleLogin('admin@schoolhub.uz', 'Admin123!');
+            };
+
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+                handleLogin(email, password);
+            });
+        });
+    </script>
+</body>
+</html>
+
+
